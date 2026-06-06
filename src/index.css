@@ -1,0 +1,699 @@
+/* ===== VARIABLES ===== */
+:root {
+  --couleur-fond: #0f0700;
+  --couleur-fond2: #1c0e02;
+  --couleur-carte: #1f1008;
+  --couleur-or: #c9832a;
+  --couleur-or-clair: #e8a84c;
+  --couleur-or-pale: #f5d08a;
+  --couleur-texte: #f0e6d3;
+  --couleur-texte-faible: #9a8570;
+  --couleur-bordure: #3a2010;
+  --couleur-erreur: #c0392b;
+  --couleur-succes: #27ae60;
+  --rayon: 12px;
+  --ombre: 0 8px 32px rgba(0,0,0,0.5);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  min-height: 100vh;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(201,131,42,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(201,131,42,0.04) 0%, transparent 50%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 7, 0, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--couleur-bordure);
+  padding: 0 2rem;
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.navbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--couleur-or);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-logo span {
+  color: var(--couleur-texte);
+  font-weight: 700;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--couleur-texte-faible);
+  transition: var(--transition);
+  letter-spacing: 0.03em;
+}
+
+.nav-link:hover {
+  color: var(--couleur-texte);
+  background: rgba(201,131,42,0.1);
+}
+
+.nav-link.active {
+  color: var(--couleur-or);
+  background: rgba(201,131,42,0.12);
+}
+
+.nav-link-ajouter {
+  background: var(--couleur-or);
+  color: var(--couleur-fond) !important;
+  font-weight: 600;
+  padding: 0.5rem 1.3rem;
+}
+
+.nav-link-ajouter:hover {
+  background: var(--couleur-or-clair) !important;
+  color: var(--couleur-fond) !important;
+}
+
+/* ===== LAYOUT PRINCIPAL ===== */
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+/* ===== HERO ACCUEIL ===== */
+.hero {
+  text-align: center;
+  padding: 3rem 0 2.5rem;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(201,131,42,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--couleur-or);
+  border: 1px solid rgba(201,131,42,0.4);
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+
+.hero-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--couleur-texte);
+  margin-bottom: 1rem;
+}
+
+.hero-titre em {
+  color: var(--couleur-or);
+  font-style: italic;
+}
+
+.hero-sous-titre {
+  font-size: 1.05rem;
+  color: var(--couleur-texte-faible);
+  max-width: 500px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* ===== GRILLE DE RECETTES ===== */
+.section-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--couleur-bordure);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.section-titre::before {
+  content: '';
+  width: 4px;
+  height: 22px;
+  background: var(--couleur-or);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.grille-recettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ===== CARTE RECETTE ===== */
+.carte-recette {
+  background: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.carte-recette:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,131,42,0.4);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,131,42,0.1);
+}
+
+.carte-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+}
+
+.carte-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.carte-recette:hover .carte-image {
+  transform: scale(1.05);
+}
+
+.carte-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2a1500, #1a0d00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.carte-corps {
+  padding: 1.3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.carte-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+  line-height: 1.3;
+}
+
+.carte-extrait {
+  font-size: 0.88rem;
+  color: var(--couleur-texte-faible);
+  line-height: 1.5;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.carte-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--couleur-or);
+  transition: var(--transition);
+  margin-top: auto;
+}
+
+.carte-lien:hover {
+  color: var(--couleur-or-clair);
+  gap: 0.7rem;
+}
+
+.carte-lien svg {
+  transition: var(--transition);
+}
+
+/* ===== PAGE DÉTAIL ===== */
+.detail-wrapper {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.detail-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--couleur-texte-faible);
+  margin-bottom: 2rem;
+  transition: var(--transition);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--couleur-bordure);
+}
+
+.detail-retour:hover {
+  color: var(--couleur-texte);
+  border-color: var(--couleur-or);
+  background: rgba(201,131,42,0.05);
+}
+
+.detail-image-wrapper {
+  border-radius: var(--rayon);
+  overflow: hidden;
+  height: 380px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--couleur-bordure);
+}
+
+.detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--couleur-texte);
+  margin-bottom: 2rem;
+}
+
+.detail-section {
+  background: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.detail-section-titre {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--couleur-or);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.detail-ingredients {
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+  line-height: 1.7;
+}
+
+.detail-instructions {
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* ===== BOUTON SUPPRIMER ===== */
+.btn-supprimer {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.9rem;
+  background: transparent;
+  border: 1px solid rgba(192, 57, 43, 0.4);
+  border-radius: 8px;
+  color: #e07070;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-supprimer:hover:not(:disabled) {
+  background: rgba(192, 57, 43, 0.1);
+  border-color: rgba(192, 57, 43, 0.7);
+  transform: translateY(-1px);
+}
+
+.btn-supprimer:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== PAGE AJOUT ===== */
+.ajouter-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.ajouter-en-tete {
+  margin-bottom: 2rem;
+}
+
+.ajouter-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--couleur-texte);
+  margin-bottom: 0.5rem;
+}
+
+.ajouter-sous-titre {
+  font-size: 0.95rem;
+  color: var(--couleur-texte-faible);
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.champ-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--couleur-texte-faible);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.champ-obligatoire {
+  color: var(--couleur-or);
+}
+
+.champ-input,
+.champ-textarea {
+  background: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--couleur-texte);
+  transition: var(--transition);
+  width: 100%;
+  resize: vertical;
+}
+
+.champ-input:focus,
+.champ-textarea:focus {
+  outline: none;
+  border-color: var(--couleur-or);
+  background: #241208;
+  box-shadow: 0 0 0 3px rgba(201,131,42,0.1);
+}
+
+.champ-input::placeholder,
+.champ-textarea::placeholder {
+  color: #5a4030;
+}
+
+.champ-textarea {
+  min-height: 120px;
+}
+
+.champ-erreur {
+  font-size: 0.82rem;
+  color: #e07070;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.apercu-image {
+  margin-top: 0.7rem;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 160px;
+  border: 1px solid var(--couleur-bordure);
+}
+
+.apercu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-publier {
+  background: var(--couleur-or);
+  color: var(--couleur-fond);
+  border: none;
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.btn-publier:hover:not(:disabled) {
+  background: var(--couleur-or-clair);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,131,42,0.3);
+}
+
+.btn-publier:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== ÉTATS ===== */
+.etat-chargement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  gap: 1.2rem;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--couleur-bordure);
+  border-top-color: var(--couleur-or);
+  border-radius: 50%;
+  animation: tourner 0.8s linear infinite;
+}
+
+@keyframes tourner {
+  to { transform: rotate(360deg); }
+}
+
+.etat-chargement p {
+  color: var(--couleur-texte-faible);
+  font-size: 0.95rem;
+}
+
+.etat-erreur {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.etat-erreur-icone {
+  font-size: 3rem;
+}
+
+.etat-erreur h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--couleur-texte);
+}
+
+.etat-erreur p {
+  color: var(--couleur-texte-faible);
+  max-width: 400px;
+}
+
+.btn-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--couleur-or);
+  color: var(--couleur-fond);
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+.btn-retour:hover {
+  background: var(--couleur-or-clair);
+}
+
+.alerte {
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.alerte-erreur {
+  background: rgba(192,57,43,0.12);
+  border: 1px solid rgba(192,57,43,0.3);
+  color: #e07070;
+}
+
+/* ===== PAGE 404 ===== */
+.page-404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: 2rem;
+  gap: 1rem;
+}
+
+.page-404 h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 900;
+  color: var(--couleur-or);
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.page-404 h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--couleur-texte);
+}
+
+.page-404 p {
+  color: var(--couleur-texte-faible);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .page-wrapper { padding: 1.5rem 1rem; }
+  .detail-wrapper { padding: 1.5rem 1rem; }
+  .ajouter-wrapper { padding: 1.5rem 1rem; }
+  .grille-recettes { grid-template-columns: 1fr; }
+  .navbar { padding: 0 1rem; }
+  .navbar-logo { font-size: 1.2rem; }
+  .nav-link { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+  .detail-image-wrapper { height: 240px; }
+}
+
+/* ===== ANIMATIONS D'ENTRÉE ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.carte-recette {
+  animation: fadeUp 0.4s ease both;
+}
+
+.carte-recette:nth-child(1) { animation-delay: 0.05s; }
+.carte-recette:nth-child(2) { animation-delay: 0.1s; }
+.carte-recette:nth-child(3) { animation-delay: 0.15s; }
+.carte-recette:nth-child(4) { animation-delay: 0.2s; }
+.carte-recette:nth-child(5) { animation-delay: 0.25s; }
+.carte-recette:nth-child(6) { animation-delay: 0.3s; }
